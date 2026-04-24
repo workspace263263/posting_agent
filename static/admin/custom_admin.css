@@ -1,0 +1,77 @@
+:root {
+    --primary: #0e6b63;
+    --secondary: #d67c2c;
+    --accent: #094842;
+    --body-bg: #f6f1e9;
+    --hairline-color: rgba(34, 30, 24, 0.08);
+    --darkened-bg: #fffaf3;
+}
+
+body,
+#nav-sidebar {
+    background: linear-gradient(180deg, #fcf9f3 0%, #f4efe7 100%);
+}
+
+#header {
+    background: linear-gradient(135deg, #0e6b63, #094842);
+    color: #fff7ec;
+    box-shadow: 0 14px 30px rgba(14, 107, 99, 0.18);
+}
+
+#site-name a {
+    color: #fff7ec;
+    font-weight: 800;
+}
+
+.admin-tagline {
+    display: inline-block;
+    margin-left: 12px;
+    color: rgba(255, 247, 236, 0.72);
+    font-size: 0.9rem;
+}
+
+div.breadcrumbs {
+    background: #fff9f1;
+    border-bottom: 1px solid rgba(34, 30, 24, 0.08);
+}
+
+.module,
+#changelist-filter,
+.dashboard .module table,
+.submit-row,
+.inline-group,
+.selector,
+.form-row {
+    border-radius: 16px;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #fff5e8;
+    color: #3b342d;
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+.button,
+.submit-row input,
+a.button {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d67c2c, #b85f16);
+    border: none;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+    background: linear-gradient(135deg, #0e6b63, #094842);
+}
+
+#nav-sidebar .current-app .section:link,
+#nav-sidebar .current-app .section:visited,
+#nav-sidebar .current-model {
+    color: var(--primary);
+    font-weight: 700;
+}

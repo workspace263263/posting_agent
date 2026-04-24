@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Posting Agent{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Modular Hiring Workflow</span>
+        <h1>Launch polished job posts from one control room.</h1>
+        <p>Create a role, generate platform-ready copy, then hand it off to automation without jumping between tools.</p>
+    </div>
+    <div class="hero-panel">
+        <div class="hero-kpi">
+            <span>Automation-ready</span>
+            <strong>LinkedIn + Indeed</strong>
+        </div>
+        <div class="hero-kpi">
+            <span>Architecture</span>
+            <strong>API, AI, Services, Automation</strong>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    {% for stat in stats %}
+    <article class="stat-card stat-{{ stat.tone }}">
+        <span>{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="content-grid">
+    <article class="panel form-panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">New Request</span>
+                <h2>Create a job workflow</h2>
+            </div>
+        </div>
+        <form method="post" class="job-form">
+            {% csrf_token %}
+            <div class="field-group">
+                <label for="{{ form.title.id_for_label }}">Role Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}<div class="field-error">{{ form.title.errors|join:", " }}</div>{% endif %}
+            </div>
+            <div class="field-group">
+                <label for="{{ form.source_request.id_for_label }}">Hiring Brief</label>
+                {{ form.source_request }}
+                {% if form.source_request.errors %}<div class="field-error">{{ form.source_request.errors|join:", " }}</div>{% endif %}
+            </div>
+            <div class="field-group">
+                <label>Target Platforms</label>
+                <div class="checkbox-grid">{{ form.platform_targets }}</div>
+            </div>
+            <button type="submit" class="primary-button">Create job request</button>
+        </form>
+    </article>
+
+    <article class="panel list-panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Recent Jobs</span>
+                <h2>Track progress</h2>
+            </div>
+        </div>
+
+        <div class="job-list">
+            {% for job in jobs %}
+            <a class="job-row" href="{% url 'job-detail' job.id %}">
+                <div>
+                    <strong>{{ job.title }}</strong>
+                    <p>{{ job.source_request|truncatechars:96 }}</p>
+                </div>
+                <div class="job-meta">
+                    <span class="status-badge status-{{ job.status }}">{{ job.get_status_display }}</span>
+                    <span class="platform-pill">{{ job.platform_targets|join:", "|default:"No targets" }}</span>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No jobs yet</h3>
+                <p>Create your first role request to start the generation and posting workflow.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

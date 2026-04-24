@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} | Posting Agent{% endblock %}
+
+{% block content %}
+<section class="detail-header">
+    <div>
+        <a class="back-link" href="{% url 'dashboard' %}">Back to dashboard</a>
+        <h1>{{ job.title }}</h1>
+        <p>{{ job.source_request }}</p>
+    </div>
+    <div class="detail-actions">
+        <span class="status-badge status-{{ job.status }}">{{ job.get_status_display }}</span>
+        <a class="ghost-button" href="/admin/jobs/job/{{ job.id }}/change/">Open in admin</a>
+    </div>
+</section>
+
+<section class="detail-grid">
+    <article class="panel action-panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Workflow</span>
+                <h2>Run actions</h2>
+            </div>
+        </div>
+        <form method="post" action="{% url 'job-generate-ui' job.id %}">
+            {% csrf_token %}
+            <button type="submit" class="primary-button">Generate AI content</button>
+        </form>
+
+        <form method="post" action="{% url 'job-post-ui' job.id %}" class="stacked-form">
+            {% csrf_token %}
+            <label>Posting platforms</label>
+            <div class="checkbox-grid">{{ posting_form.platforms }}</div>
+            <button type="submit" class="secondary-button">Trigger posting workflow</button>
+        </form>
+    </article>
+
+    <article class="panel content-panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Generated Content</span>
+                <h2>Platform-ready copy</h2>
+            </div>
+        </div>
+
+        {% if job.generation_error %}
+        <div class="error-panel">
+            <h3>Generation error</h3>
+            <p>{{ job.generation_error }}</p>
+        </div>
+        {% endif %}
+
+        <div class="content-section">
+            <h3>Structured Description</h3>
+            <pre>{{ job.generated_content.job_description|default:"Generate content to preview the job description." }}</pre>
+        </div>
+        <div class="content-section">
+            <h3>LinkedIn Version</h3>
+            <pre>{{ job.generated_content.linkedin_version|default:"No LinkedIn content generated yet." }}</pre>
+        </div>
+        <div class="content-section">
+            <h3>Indeed Version</h3>
+            <pre>{{ job.generated_content.indeed_version|default:"No Indeed content generated yet." }}</pre>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <span class="eyebrow">Delivery Log</span>
+            <h2>Posting history</h2>
+        </div>
+    </div>
+
+    <div class="log-table">
+        <div class="log-table-head">
+            <span>Platform</span>
+            <span>Status</span>
+            <span>Created</span>
+            <span>Error</span>
+        </div>
+        {% for log in job.post_logs.all %}
+        <div class="log-row">
+            <span>{{ log.platform }}</span>
+            <span class="status-badge status-{{ log.status }}">{{ log.status }}</span>
+            <span>{{ log.created_at }}</span>
+            <span>{{ log.error_message|default:"-" }}</span>
+        </div>
+        {% empty %}
+        <div class="empty-state compact">
+            <h3>No posting activity yet</h3>
+            <p>Trigger the posting workflow to populate delivery results here.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
