@@ -2,25 +2,18 @@
 
 Minimal Django foundation for a modular workflow:
 
-1. Create a job request through the API.
+1. Create a job request through the dashboard.
 2. Generate structured job content through the agent layer.
 3. Post generated content to platform integrations through the service layer.
 
 ## Project Structure
 
 - `core/` Django configuration and root URLs
-- `jobs/` models, serializers, admin, API views, URLs
+- `jobs/` models, serializers, admin, and UI views
 - `agents/` LangChain-ready job generation logic
 - `services/` business orchestration for generation and posting
 - `integrations/` platform-specific payload and posting adapters
 - `automation/` Playwright browser automation skeletons
-
-## API Endpoints
-
-- `POST /api/jobs/` create a job request
-- `GET /api/jobs/` list jobs
-- `POST /api/jobs/{id}/generate/` generate AI content
-- `POST /api/jobs/{id}/post/` trigger posting workflow
 
 ## MySQL Configuration
 
@@ -56,15 +49,4 @@ If you want Playwright browser automation later, also run:
 
 ```powershell
 playwright install
-```
-
-## Example Request
-
-```json
-POST /api/jobs/
-{
-  "title": "AI Engineer",
-  "source_request": "Hiring for an AI Engineer role focused on LLM product development.",
-  "platform_targets": ["linkedin", "indeed"]
-}
 ```

@@ -8,5 +8,4 @@ admin.site.index_title = "Operations Dashboard"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("jobs.ui_urls")),
-    path("api/jobs/", include("jobs.urls")),
 ]
